@@ -265,5 +265,5 @@ footer .fine{font:.74rem var(--mono);color:var(--muted)}
 .vl-h{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.vl-h span{font-size:.8rem;color:var(--muted)}
 .vl-bar{display:flex;gap:3px;height:14px;margin:.45rem 0 .35rem}.vl-bar i{background:var(--s-mock);border-radius:4px}.vl-bar i.w{background:#d9a23a}
 .vl-r{font-size:.86rem;color:var(--text2)}.vl-r b{font-size:1.05rem;color:var(--text)}.vl-r b.wt{color:#c98a1c}
-.hero-video{padding:1.6rem 0 0}.hero-video video{width:100%;display:block;border-radius:var(--r-lg);border:1px solid var(--border);background:#0b0d12;aspect-ratio:16/9}
+.hero-video{padding:1.6rem 0 0}.hero-video video{width:100%;max-width:720px;margin:0 auto;display:block;border-radius:var(--r-lg);border:1px solid var(--border);background:#0b0d12;aspect-ratio:16/9}
 .hero-video .caption{text-align:center}
