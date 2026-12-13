@@ -41,6 +41,15 @@
 </header>
 
 <main id="main">
+<section class="hero-video" aria-label="Vídeo do projeto">
+  <div class="wrap">
+    <video controls preload="metadata" poster="assets/video-capa.jpg" playsinline>
+      <source src="assets/mock600.mp4" type="video/mp4">
+    </video>
+    <p class="caption" data-i18n="vid_cap">Vídeo do projeto (2:34), com legendas. Roteiro, cenas e narração sintética produzidos com apoio de IA.</p>
+  </div>
+</section>
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -65,8 +74,8 @@
       <div class="facts">
         <div class="fact"><b>600</b><span data-i18n="st_cases">incidentes, 50 por categoria, 12 categorias NIST</span></div>
         <div class="fact"><b>325</b><span data-i18n="st_transf">registros transformados; os 275 da VCDB são públicos e ficam intactos</span></div>
-        <div class="fact"><b>0</b><span data-i18n="st_fail">falhas em 30 testes de privacidade e fidelidade, em dois modos</span></div>
-        <div class="fact"><b>7</b><span data-i18n="st_models">classificadores de LLM: acurácia equivalente nas duas bases em todos</span></div>
+        <div class="fact"><b>0</b><span data-i18n="st_fail">falhas na verificação do <em>dataset</em> 2.2.0, nos modos público e interno</span></div>
+        <div class="fact"><b>7</b><span data-i18n="st_models">classificadores de LLM na base de 600 (1 comercial e 6 locais), medidos na versão 1.1: acurácia equivalente nas duas bases em todos</span></div>
       </div>
     </aside>
   </div>
@@ -77,7 +86,7 @@
     <p class="kick" data-i18n="pb_kick">O problema</p>
     <h2 data-i18n="pb_h2">Uma base que não pode sair não pode ser reproduzida.</h2>
     <div class="grid3">
-      <div class="card"><div class="n">1</div><h3 data-i18n="pb1_h">Os dados reais não saem</h3><p data-i18n="pb1_p">As 194 notificações de um CSIRT regional usadas nos artigos de 2025 descrevem incidentes de instituições reais. Não podem ser publicadas, então ninguém de fora reproduz os resultados de classificação.</p></div>
+      <div class="card"><div class="n">1</div><h3 data-i18n="pb1_h">Os dados reais não saem</h3><p data-i18n="pb1_p">As 194 notificações de um CSIRT regional usadas nos artigos de 2025 descrevem incidentes de instituições reais. Não podem ser publicadas, então ninguém de fora reproduz os resultados de classificação. Das 194, 106 entram no <em>mock</em>: 70 da categoria mais frequente (CAT5) ficaram fora pelo teto de 50 por categoria, 9 não tinham categoria e 9 saíram na normalização, na deduplicação e na adjudicação.</p></div>
       <div class="card"><div class="n">2</div><h3 data-i18n="pb2_h">Anonimizar não basta</h3><p data-i18n="pb2_p">A anonimização original trocava identificadores por marcadores reversíveis e deixava datas, nomes de equipes, telefones e números de chamado. Publicar isso ainda identifica.</p></div>
       <div class="card"><div class="n">3</div><h3 data-i18n="pb3_h">Inventar texto perde o sinal</h3><p data-i18n="pb3_p">Um dataset sintético gerado por LLM perde os modelos de notificação, os marcadores de categoria e o ruído real. O classificador avaliado nele não é o classificador avaliado na base real.</p></div>
     </div>
@@ -85,7 +94,7 @@
       <div>
         <p class="kick" data-i18n="ob_kick">Objetivo</p>
         <h3 data-i18n="ob_h">Trocar só o que identifica.</h3>
-        <p data-i18n="ob_p">Cada identificador recebe um valor fictício consistente (o mesmo valor real vira sempre o mesmo fictício, via HMAC com chave fora do repositório); as datas são deslocadas por semanas inteiras; o restante do texto não muda.</p>
+        <p data-i18n="ob_p">Cada identificador recebe um valor fictício derivado por HMAC, com chave fora do repositório: o mesmo dentro do incidente e diferente entre incidentes, desde a versão 2. As datas são deslocadas por semanas inteiras, com o alvo sorteado pela chave, e o dia da semana continua certo. O restante do texto não muda.</p>
         <div class="chips">
           <span class="chip" data-i18n="f_dom">domínios</span><span class="chip">IPs</span><span class="chip">e-mails</span><span class="chip">URLs</span><span class="chip" data-i18n="f_date">datas</span><span class="chip" data-i18n="f_phone">telefones</span><span class="chip" data-i18n="f_doc">documentos</span><span class="chip" data-i18n="f_person">nomes de pessoas</span><span class="chip" data-i18n="f_team">nomes de equipes</span><span class="chip" data-i18n="f_ticket">números de chamado</span><span class="chip">DKIM</span>
         </div>
@@ -101,13 +110,13 @@ de UDP flood contra terceiros entre
 02:00 e 03:15 UTC em <i>2024-03-01</i>.
 Favor investigar.</pre></div>
         <div class="pane"><div class="ph" data-i18n="pane_mock">Mock · mesmo relato</div><pre>De: <b>CSIRT-RUEP</b>
-&lt;<b>[EMAIL_ADDRESS_5e5198225d]</b>&gt;
+&lt;<b>contato@ruep-ficticia.example</b>&gt;
 Data: <b>Mar 7, 2027</b> 9:10 AM
 Chamado <b>20270301-07</b>
 
 O host <b>198.51.100.77</b> gerou tráfego
 de UDP flood contra terceiros entre
-02:00 e 03:15 UTC em <b>2027-03-01</b>.
+02:00 e 03:15 UTC em <b>2027-03-05</b>.
 Favor investigar.</pre></div>
       </div>
     </div>
@@ -124,8 +133,8 @@ Favor investigar.</pre></div>
       <li><span class="n">01</span><div><h3 data-i18n="s1_h">Higiene</h3><p data-i18n="s1_p">Separar o que pode sair do que não pode: mapa de sigilo da pasta, manifesto com hashes, original cifrado e chave de substituição guardada fora do repositório.</p></div></li>
       <li><span class="n">02</span><div><h3 data-i18n="s2_h">Normalização</h3><p data-i18n="s2_p">Três origens num só esquema de 14 colunas: 106 casos do CSIRT regional, 219 do CAIS/RNP de 2025 e 275 da VCDB. Idioma por registro, grupos de similaridade e 50 casos por categoria.</p></div></li>
       <li><span class="n">03</span><div><h3 data-i18n="s3_h">Rotulagem</h3><p data-i18n="s3_p">Gabarito em 12 categorias NIST com protocolo caso a caso, dois pilotos, adjudicação das divergências e tradução das regras da fonte para a taxonomia.</p></div></li>
-      <li><span class="n">04</span><div><h3 data-i18n="s4_h">Substituição</h3><p data-i18n="s4_p">O gerador troca cada classe de identificador por um valor fictício consistente, desloca as datas por semanas inteiras para 2027 e usa um dicionário semântico para nomes institucionais. O texto ao redor não muda.</p></div></li>
-      <li><span class="n">05</span><div><h3 data-i18n="s5_h">Verificação</h3><p data-i18n="s5_p">Programa independente do gerador, com 30 testes em dois modos: o público (estrutura e vazamento por padrão) roda só com o <em>mock</em>; o interno (tokens, valores reais, datas, fidelidade por registro) roda com o original e publica só contagens.</p></div></li>
+      <li><span class="n">04</span><div><h3 data-i18n="s4_h">Substituição</h3><p data-i18n="s4_p">O gerador troca cada classe de identificador por um valor fictício com a forma do dado, derivado por incidente; desloca as datas por semanas inteiras para 2027 e usa um dicionário semântico para nomes institucionais. O texto ao redor não muda.</p></div></li>
+      <li><span class="n">05</span><div><h3 data-i18n="s5_h">Verificação</h3><p data-i18n="s5_p">Programa independente do gerador, em dois modos: o público (estrutura e vazamento por padrão) roda só com o <em>mock</em>; o interno (valores reais, substitutos repetidos entre registros, datas, fidelidade por registro) roda com o original e publica só contagens.</p></div></li>
       <li><span class="n">06</span><div><h3 data-i18n="s6_h">Validação</h3><p data-i18n="s6_p">Classificadores de LLM recebem original e <em>mock</em> nas mesmas condições: um modelo comercial, 21 modelos locais e um classificador determinístico. Compara-se a categoria registro a registro e contra o gabarito, com teste pareado.</p></div></li>
     </ol>
     <div class="note"><b data-i18n="how_note_b">Nada do original sai do servidor:</b> <span data-i18n="how_note">os classificadores rodam onde o original está, e o que se publica são os rótulos por registro das duas bases, as saídas dos modelos sobre o <em>mock</em> e os agregados.</span></div>
@@ -165,10 +174,15 @@ Favor investigar.</pre></div>
   <div class="wrap">
     <p class="kick" data-i18n="re_kick">Resultados</p>
     <h2 data-i18n="re_h2">Trocar o original pelo mock muda tanto quanto rodar o modelo de novo.</h2>
-    <p class="sub" data-i18n="re_sub">A concordância original × <em>mock</em> fica no nível da linha de base entre repetições, e a acurácia contra o gabarito é equivalente nas duas bases com todos os classificadores.</p>
+    <p class="sub" data-i18n="re_sub">Medido na versão 1.1 (<em>mock</em> versão 4). A concordância original × <em>mock</em> fica no nível da linha de base entre repetições, e a acurácia contra o gabarito é equivalente nas duas bases com todos os classificadores.</p>
+
+    <div class="card v2note">
+      <p class="kick" data-i18n="v2_kick">Versão atual · 2.2.0</p>
+      <div class="v2row"><div class="v2big">97,0%</div><p data-i18n="v2_p">Na versão 2 (<em>mock</em> versão 5, com substituto por incidente e valores sintéticos no lugar dos marcadores), a primeira medida, com gemma3:12b a T = 0 numa rodada, deu a mesma categoria que o original em 582 dos 600 registros e 429 acertos contra o gabarito (original: 415). Faltam as demais rodadas desse modelo e as do gpt-oss:20b; os gráficos abaixo descrevem a versão 1.1.</p></div>
+    </div>
 
     <div class="card compare">
-      <div class="cmphead"><h3 data-i18n="cmp_t">Os três classificadores lado a lado</h3><span class="caption" data-i18n="cmp_s">base de 600 · versão publicada do mock</span></div>
+      <div class="cmphead"><h3 data-i18n="cmp_t">Os três classificadores lado a lado</h3><span class="caption" data-i18n="cmp_s">base de 600 · mock da versão 1.1</span></div>
       <table class="cmp">
         <thead><tr>
           <th></th>
@@ -199,17 +213,11 @@ Favor investigar.</pre></div>
       </div>
       <div class="card">
         <h3 data-i18n="tb_ver_t">Bateria de verificação</h3>
-        <p class="caption" data-i18n="tb_ver_s">Resultado sobre o <em>dataset</em> publicado. Os grupos E e P rodam sem o original; I, R e F exigem o original e publicam só contagens.</p>
-        <table class="data" id="tb-ver">
-          <thead><tr><th data-i18n="tb_group">Grupo</th><th data-i18n="tb_tests">Testes</th><th data-i18n="tb_res">Resultado</th></tr></thead>
-          <tbody>
-            <tr><th data-i18n="g_e">Estrutura</th><td class="l">E01–E05</td><td>5/5 OK</td></tr>
-            <tr class="hl"><th data-i18n="g_p">Vazamento, público</th><td class="l">P01–P11, P08b</td><td>11/12 OK<small data-i18n="g_p_s"> · 1 informativo</small></td></tr>
-            <tr><th data-i18n="g_i">Vazamento, interno</th><td class="l">I01–I07</td><td>7/7 OK</td></tr>
-            <tr><th data-i18n="g_r">Reidentificação</th><td class="l">R01–R02</td><td>1/2 OK<small data-i18n="g_r_s"> · 1 informativo</small></td></tr>
-            <tr><th data-i18n="g_f">Fidelidade</th><td class="l">F01–F04</td><td>4/4 OK</td></tr>
-          </tbody>
-        </table>
+        <p class="caption" data-i18n="tb_ver_s">Resultado sobre o <em>dataset</em> publicado, versão 2.2.0 (10/12/2026). Qualquer pessoa reexecuta o modo público; o interno exige o original.</p>
+        <div class="vlanes" id="tb-ver">
+          <div class="vlane"><div class="vl-h"><b data-i18n="vl_pub">Modo público</b><span data-i18n="vl_pub_s">roda só com o <em>mock</em></span></div><div class="vl-bar"><i style="flex:1"></i></div><div class="vl-r"><b>0</b> <span data-i18n="vl_f">falhas</span> · <b>0</b> <span data-i18n="vl_a">avisos</span></div></div>
+          <div class="vlane"><div class="vl-h"><b data-i18n="vl_int">Modo interno</b><span data-i18n="vl_int_s">roda com o original e publica só contagens</span></div><div class="vl-bar"><i style="flex:1"></i><i class="w" style="flex:0 0 14px"></i><i class="w" style="flex:0 0 14px"></i></div><div class="vl-r"><b>0</b> <span data-i18n="vl_f2">falhas</span> · <b class="wt">2</b> <span data-i18n="vl_a2">avisos de fidelidade (F03 em 1 registro, F04 em 5)</span></div></div>
+        </div>
         <div class="finding">
           <p><b data-i18n="fd1_b">Onde o mock difere.</b> <span data-i18n="fd1">Com o modelo comercial, a origem CAIS/RNP concorda 7 pontos menos que o controle, e a perda está numa só categoria (comprometimento de conta). A ablação localizou a causa nos nomes institucionais substituídos; a versão publicada usa nomes fictícios semânticos e reduz o efeito.</span></p>
           <p><b data-i18n="fd2_b">Efeitos vêm em grupo, não dispersos.</b> <span data-i18n="fd2">Nos modelos locais, as diferenças que restam concentram-se em grupos de notificações-modelo: com mistral-small:24b, 15 dos 18 casos em que só o <em>mock</em> acerta são o mesmo modelo de texto de uma categoria.</span></p>
@@ -235,6 +243,8 @@ Favor investigar.</pre></div>
       <div class="card task"><span class="phase done" data-i18n="ph_done">entregue</span><span class="n">20/11</span><h3 data-i18n="t6_h">Seis modelos na amostra de 240</h3><p data-i18n="t6_p">Validação com seis modelos locais em 240 casos, duas temperaturas e três repetições: equivalência em todos os modelos de 4 bilhões ou mais.</p></div>
       <div class="card task"><span class="phase done" data-i18n="ph_done">entregue</span><span class="n">20–22/11</span><h3 data-i18n="t7_h">Avaliação do artefato por três LLMs</h3><p data-i18n="t7_p">Tarefas 7 e 8 da disciplina: Gemini, ChatGPT e Claude avaliaram o artefato com as instruções do comitê de artefatos, em dois níveis de raciocínio. Nove correções apontadas.</p></div>
       <div class="card task"><span class="phase done" data-i18n="ph_done">entregue</span><span class="n">23/11</span><h3 data-i18n="t8_h">Versão 1.1.0</h3><p data-i18n="t8_p">Base de 600 com seis modelos locais, as nove correções aplicadas, teste público novo para nomes em cabeçalhos e saídas regeneradas sem sobrescrever as entregues.</p></div>
+      <div class="card task"><span class="phase done" data-i18n="ph_done">entregue</span><span class="n">03/12</span><h3 data-i18n="t10_h">Versão 2.0.0</h3><p data-i18n="t10_p"><em>Mock</em> versão 5: substituto derivado por incidente, sem ligação entre registros pelos substitutos, e valores sintéticos no lugar de 5.408 dos 5.496 marcadores. Validação funcional parcial na nova versão.</p></div>
+      <div class="card task"><span class="phase done" data-i18n="ph_done">entregue</span><span class="n">06–10/12</span><h3 data-i18n="t11_h">Versões 2.1.1 e 2.2.0</h3><p data-i18n="t11_p">Um teste de reidentificação e uma revisão independente contra as fontes acharam identificadores fora do alcance da bateria. Gerador e verificador corrigidos, <em>dataset</em> regerado e verificado sem falhas.</p></div>
       <div class="card task"><span class="phase" data-i18n="ph_pending">pendente</span><span class="n">→</span><h3 data-i18n="t9_h">Repositório público e DOI</h3><p data-i18n="t9_p">Depende das autorizações escritas das fontes e de uma revisão de reidentificação por quem conhece os originais. Só então o repositório abre e o DOI é gerado.</p></div>
       </div>
       <button type="button" class="tl-btn next" id="tasks-next" aria-label="Próximas">›</button>
